@@ -1,0 +1,55 @@
+/* Los dibujos de los casos: cada uno es una ventana chica del mismo programa que el tablero
+   (cabecera petróleo, recuadros en superficie, verde solo para lo que funciona). El HTML
+   trae el estado final; casos.js lo anima desde el principio cuando el caso se ve. */
+.vc { width: min(100%, 22rem); background: var(--blanco); border: 1.5px solid var(--petroleo); border-radius: 12px; overflow: hidden; box-shadow: var(--sombra-papel); font-size: .8rem; line-height: 1.3; color: var(--tinta); font-variant-numeric: tabular-nums; text-align: left; }
+.vc-cab { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: .55rem .8rem; background: var(--petroleo); color: var(--blanco); }
+.vc-cab b { font-size: .85rem; }
+.vc-pill { display: inline-flex; align-items: center; gap: .4em; padding: .2em .65em; border-radius: 99px; background: var(--blanco); color: var(--verde); font-size: .68rem; font-weight: 700; white-space: nowrap; }
+.vc-punto { width: .5rem; height: .5rem; border-radius: 50%; background: var(--verde); box-sizing: border-box; }
+.vc-pill.armando { color: var(--petroleo); }
+.vc-pill.armando .vc-punto { background: transparent; border: 2px solid var(--petroleo); }
+.vc-cuerpo { display: grid; gap: .55rem; padding: .7rem; }
+.vc .ok { color: var(--verde); font-weight: 800; display: inline-block; }
+
+/* Lo que acaba de entrar: un papel que llega al sistema, con borde punteado como los huecos del tablero */
+.vc-entra { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .45rem .65rem; border: 1.5px dashed var(--petroleo); border-radius: 8px; background: var(--superficie); font-weight: 600; }
+.vc-entra span { color: var(--tenue); font-weight: 600; }
+
+/* 1. Obras */
+.ob { width: 100%; border-collapse: collapse; }
+.ob th { text-align: left; font-size: .66rem; font-weight: 600; color: var(--tenue); padding: 0 .35rem .3rem; border-bottom: 1px solid var(--linea); }
+.ob td { padding: .34rem .35rem; border-bottom: 1px solid #EDF1F0; transition: background .25s; }
+.ob th:nth-child(2), .ob td:nth-child(2) { text-align: right; }
+.ob td:last-child { width: 1.2rem; text-align: center; }
+.ob tr.resalta td { background: var(--tinte); }
+.ob-pdf { display: flex; align-items: center; gap: .5rem; padding: .45rem .65rem; border-radius: 8px; background: var(--superficie); font-weight: 600; }
+.ob-pdf em { margin-left: auto; font-style: normal; font-size: .68rem; font-weight: 700; color: var(--verde); }
+
+/* 2. El local */
+.lc { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.lc-rec { display: flex; flex-direction: column; gap: .15rem; padding: .55rem .65rem; border-radius: 9px; background: var(--superficie); border: 1.5px solid transparent; transition: background .25s, border-color .25s; }
+.lc-rec.resalta { background: var(--blanco); border-color: var(--petroleo); }
+.lc-ancho { grid-column: 1 / -1; }
+.lc-et { font-size: .66rem; font-weight: 600; color: var(--tenue); }
+.lc-num { font-size: 1.35rem; line-height: 1.05; letter-spacing: -0.02em; }
+.lc-rec small { font-size: .66rem; color: var(--tenue); }
+.lc-fila { display: grid; grid-template-columns: 5.4rem 1fr 1.4rem; align-items: center; gap: .5rem; margin-top: .15rem; }
+.lc-fila b { text-align: right; }
+.lc-linea { display: flex; justify-content: space-between; gap: .5rem; font-weight: 600; }
+.lc-linea .ok { font-size: .7rem; }
+
+/* 3. Contactos */
+.ct { width: 100%; border-collapse: collapse; }
+.ct th { text-align: left; font-size: .66rem; font-weight: 600; color: var(--tenue); padding: 0 .35rem .3rem; border-bottom: 1px solid var(--linea); }
+.ct td { padding: .3rem .35rem; border-bottom: 1px solid #EDF1F0; transition: background .25s; }
+.ct td:last-child { text-align: right; }
+.ct tr.resalta td { background: var(--tinte); }
+.est { display: inline-block; padding: .12em .6em; border-radius: 99px; font-size: .68rem; font-weight: 700; background: var(--superficie); color: var(--tenue); }
+.est.enviado { background: var(--tinte); color: var(--petroleo); }
+.est.ok { background: #E3F2EA; color: var(--verde); }
+.ct-resp { padding: .5rem .65rem; border-radius: 9px 9px 9px 2px; background: var(--superficie); border-left: 3px solid var(--petroleo); font-weight: 600; }
+.ct-de { display: block; font-size: .64rem; font-weight: 600; color: var(--tenue); margin-bottom: .1rem; }
+.ct-cuenta { display: flex; justify-content: space-between; gap: .5rem; font-size: .7rem; color: var(--tenue); }
+.ct-cuenta b { color: var(--tinta); font-size: .82rem; }
+
+@media (prefers-reduced-motion: reduce) { .ob td, .ct td, .lc-rec { transition: none; } }

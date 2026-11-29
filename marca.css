@@ -1,0 +1,221 @@
+/* Oficina directa: blanco, un bloque petróleo, el amarillo solo para escribir por WhatsApp
+   y el verde solo para decir que algo funciona. */
+:root {
+  --petroleo: #0E5C63;
+  --petroleo-osc: #0A4449;
+  --sobre-petroleo: #C9E4E1;
+  --amarillo: #F2B33D;
+  --verde: #1A7A50;
+  --tinta: #15262A;
+  --tenue: #4E6267;
+  --superficie: #F3F7F6;
+  --tinte: #E2EFED;
+  --linea: #D3E0DE;
+  --blanco: #FFFFFF;
+
+  --letra: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ancho: 68rem;
+  --lado: clamp(1rem, 4vw, 2.5rem);
+  --radio: 12px;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--blanco); color: var(--tinta); font: 400 1.0625rem/1.6 var(--letra); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.barra :focus-visible, .hero :focus-visible { outline-color: var(--amarillo); }
+.envoltura { max-width: var(--ancho); margin: 0 auto; padding: 0 var(--lado); }
+
+/* Barra */
+.barra { background: var(--petroleo); color: var(--blanco); }
+.barra .envoltura { display: flex; align-items: center; gap: 1.5rem; height: 3.5rem; }
+.barra .nombre { font-weight: 700; text-decoration: none; margin-right: auto; }
+.barra nav { display: flex; gap: 1.25rem; font-size: 0.9375rem; }
+.barra nav a { text-decoration: none; color: var(--sobre-petroleo); }
+.barra nav a:hover, .barra nav a[aria-current] { color: var(--blanco); }
+.barra nav a[aria-current] { font-weight: 600; }
+
+/* Bloque de arriba */
+.hero { background: var(--petroleo); color: var(--blanco); padding: clamp(2.5rem, 8vh, 5rem) 0 clamp(3rem, 9vh, 5.5rem); }
+.hero h1 { font-weight: 800; font-size: clamp(2.1rem, 5.2vw, 3.9rem); line-height: 1.04; letter-spacing: -0.02em; margin: 0; max-width: 20ch; text-wrap: balance; }
+.hero p { color: var(--sobre-petroleo); font-size: clamp(1.1rem, 1.8vw, 1.35rem); margin: 1.25rem 0 2rem; max-width: 40ch; }
+
+/* Botón de WhatsApp: lo único amarillo */
+.boton-wa {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: var(--amarillo); color: var(--tinta);
+  font-weight: 700; font-size: 1.0625rem; text-decoration: none;
+  padding: 0.95rem 1.4rem; border-radius: var(--radio);
+  transition: transform .15s, box-shadow .15s;
+}
+.boton-wa:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(21, 38, 42, .18); }
+.boton-wa svg { width: 1.25rem; height: 1.25rem; flex: none; }
+
+/* Secciones */
+section.bloque { padding: clamp(2.75rem, 8vh, 4.5rem) 0; }
+section.bloque + section.bloque { border-top: 1px solid var(--linea); }
+h2 { font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 1.5rem; }
+.nota { color: var(--tenue); margin: 1.5rem 0 0; }
+.despues-suena { margin-top: 1.25rem; }
+
+/* ¿Te suena? */
+.sintomas { list-style: none; margin: 0; padding: 0; max-width: 46rem; }
+.sintomas li { border-bottom: 1px solid var(--linea); font-size: clamp(1.05rem, 1.6vw, 1.2rem); }
+/* Casillas de verdad: toda la fila se toca */
+.sintomas label { display: flex; align-items: flex-start; gap: 0.9rem; padding: 0.95rem 0; cursor: pointer; }
+.sintomas input { appearance: none; -webkit-appearance: none; flex: none; display: grid; place-content: center; width: 1.3rem; height: 1.3rem; margin: 0.2rem 0 0; border: 2px solid var(--petroleo); border-radius: 5px; background: var(--blanco); cursor: pointer; transition: background .15s; }
+.sintomas input::before { content: ""; width: 0.72rem; height: 0.72rem; background: var(--blanco); clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%); transform: scale(0); transition: transform .15s; }
+.sintomas input:checked { background: var(--petroleo); }
+.sintomas input:checked::before { transform: scale(1); }
+.sintomas + .nota { color: var(--tinta); font-weight: 600; max-width: 46rem; }
+.sintomas:has(:checked) + .nota { color: var(--verde); }
+
+/* Casos */
+.casos { display: grid; gap: 1rem; }
+.caso { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio); padding: 1.25rem; }
+.caso h3 { margin: 0 0 0.9rem; font-size: 1.2rem; font-weight: 700; }
+.caso .par { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.antes, .despues { border-radius: 9px; padding: 0.9rem 1rem; font-size: 0.98rem; }
+.antes { background: var(--superficie); color: var(--tinta); }
+.despues { background: var(--tinte); border-left: 4px solid var(--verde); }
+.antes span, .despues span { display: block; margin-bottom: 0.3rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.antes span { color: var(--tenue); }
+.despues span { color: var(--petroleo); }
+
+/* Cómo trabajo */
+.pasos { list-style: none; counter-reset: paso; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.pasos li { counter-increment: paso; border: 1px solid var(--linea); border-radius: var(--radio); padding: 1.25rem; color: var(--tenue); }
+.pasos li::before { content: counter(paso); display: block; font-weight: 800; font-size: 1.75rem; line-height: 1; color: var(--petroleo); margin-bottom: 0.6rem; }
+.pasos strong { color: var(--tinta); }
+.senal-ok { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--verde); margin-right: 0.35rem; vertical-align: 0.05em; box-shadow: 0 0 0 3px rgba(26, 122, 80, .15); }
+.ok { color: var(--verde); font-weight: 600; }
+
+/* Lo que conviene saber */
+.saber { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 2rem; max-width: 56rem; }
+.saber li { padding: 0.9rem 0; border-bottom: 1px solid var(--linea); }
+.saber strong { display: block; }
+
+/* Cierre */
+.cierre { background: var(--superficie); }
+.cierre h2 { margin-bottom: 0.4rem; }
+.cierre .bajada { color: var(--tenue); margin: 0 0 1.75rem; }
+.firma { display: flex; align-items: center; gap: 0.9rem; margin-top: 2rem; }
+.firma img, .firma .iniciales { width: 56px; height: 56px; border-radius: 50%; flex: none; }
+.firma img { object-fit: cover; }
+.firma .iniciales { display: grid; place-items: center; background: var(--petroleo); color: var(--blanco); font-weight: 700; }
+.firma b { display: block; }
+.firma a { color: var(--petroleo); font-weight: 600; }
+.correo { margin: 1rem 0 0; font-size: 0.9rem; color: var(--tenue); }
+
+.pie { border-top: 1px solid var(--linea); }
+.pie .envoltura { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1.25rem; padding-bottom: 1.5rem; font-size: 0.875rem; color: var(--tenue); }
+.pie a { color: var(--petroleo); }
+
+/* Botón fijo, solo en el celular */
+.wa-fijo { display: none; }
+
+@media (max-width: 720px) {
+  .caso .par, .pasos, .saber { grid-template-columns: 1fr; }
+  .barra nav { gap: 1rem; }
+  /* Vuelta 75: banda más baja (de unos 110 a unos 78 px con el desvanecido): tapaba el
+     "Después" de los casos, que es la prueba. El botón sigue en 48 px de alto para el pulgar */
+  body { padding-bottom: 4rem; }
+  .wa-fijo {
+    display: flex; justify-content: center;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    padding: 0.45rem var(--lado) calc(0.45rem + env(safe-area-inset-bottom));
+    /* Vuelta 25: banda sólida, no translúcida: lo que pasa por debajo queda tapado limpio,
+       sin texto borroso asomando bajo el botón */
+    background: var(--blanco);
+  }
+  /* Vuelta 48: arriba de la banda, un desvanecido en lugar de filete y sombra. Lo que pasa
+     por debajo se disuelve en vez de quedar cortado por una línea dura, que se leía como
+     una tarjeta rota o algo que no cargó */
+  .wa-fijo::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 1rem;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--blanco));
+    pointer-events: none;
+  }
+  .wa-fijo .boton-wa { width: 100%; justify-content: center; min-height: 3rem; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+  /* Mientras se ve el botón de arriba, el fijo se esconde (lo decide anim.js) */
+  /* Vuelta 25: aparece y se va sin deslizarse; un botón a medio entrar se lee como roto */
+  .wa-fijo.oculto { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton-wa { transition: none; }
+  .boton-wa:hover { transform: none; }
+}
+
+/* Bloque de arriba en dos columnas: texto y animación */
+.hero .envoltura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.hero .micro { margin: 0.9rem 0 0; font-size: 0.95rem; color: var(--sobre-petroleo); }
+.yo { display: flex; align-items: center; gap: 0.7rem; margin-top: 1.75rem; color: var(--blanco); font-weight: 600; }
+.yo img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--sobre-petroleo); }
+
+.hero h1 { font-size: clamp(2rem, 3.7vw, 3.3rem); max-width: none; }
+
+/* Escenario de las animaciones */
+.escena { position: relative; width: 100%; aspect-ratio: 5 / 3; border-radius: 16px; overflow: hidden; }
+.hero .escena { background: var(--blanco); box-shadow: 0 18px 40px rgba(0, 0, 0, .18); }
+.escena .etiqueta { position: absolute; top: 4%; left: 4%; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--tenue); z-index: 3; }
+.escena .etiqueta.antes-et { opacity: 0; }
+.escena .etiqueta.despues-et { color: var(--petroleo); }
+
+/* Animación 1: los Excel */
+.xl { position: absolute; width: 12.3%; height: 16.7%; background: #fff; border: 2px solid #2f7d4f; border-radius: 6px;
+  background-image: linear-gradient(#cfe3d6 1px, transparent 1px), linear-gradient(90deg, #cfe3d6 1px, transparent 1px); background-size: 25% 25%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .08); z-index: 2; }
+/* Posición final ("después") ya en el CSS: así no hay salto antes de que cargue el JS */
+#anim-excel .xl:nth-of-type(1) { left: 5%; top: 17%; }
+#anim-excel .xl:nth-of-type(2) { left: 5%; top: 37%; }
+#anim-excel .xl:nth-of-type(3) { left: 5%; top: 57%; }
+#anim-excel .xl:nth-of-type(4) { left: 5%; top: 77%; }
+#anim-excel .xl:nth-of-type(5) { left: 24%; top: 27%; }
+#anim-excel .xl:nth-of-type(6) { left: 24%; top: 67%; }
+.xl::after { content: "X"; position: absolute; top: -8px; left: -8px; width: 17px; height: 17px; border-radius: 4px; background: #2f7d4f; color: #fff; font: 800 10px/17px var(--letra); text-align: center; }
+.escena .lineas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+.lineas path { fill: none; stroke: var(--petroleo); stroke-width: 0.45; stroke-linecap: round; }
+.tablero { position: absolute; left: 57%; top: 15%; width: 39%; height: 70%; background: #fff; border: 2px solid var(--petroleo); border-radius: 12px; padding: 4% 5%; z-index: 2; display: flex; flex-direction: column; }
+.tablero b { font-size: 0.8rem; color: var(--tinta); }
+.barras { flex: 1; display: flex; align-items: flex-end; gap: 7%; margin-top: 8%; border-bottom: 1px solid var(--linea); }
+.barras i { flex: 1; background: var(--petroleo); border-radius: 3px 3px 0 0; transform-origin: bottom; }
+.senales { display: grid; margin-top: 8%; }
+.senales > div { grid-area: 1 / 1; font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; gap: 6px; line-height: 1.2; }
+.tablero .estado { color: var(--verde); }
+/* El aviso: tú sigues al mando, si algo falla te enteras */
+.aviso { opacity: 0; color: var(--tinta); }
+.senal-aviso { flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--amarillo); box-shadow: 0 0 0 3px rgba(242, 179, 61, .3); }
+
+/* Animación 2: el correo */
+.caso .escena { margin-top: 0.9rem; background: var(--blanco); border: 1px solid var(--linea); aspect-ratio: 16 / 7; }
+.contactos { position: absolute; left: 3%; top: 16%; width: 24%; height: 72%; background: #fff; border: 2px solid #2f7d4f; border-radius: 8px; font-size: 0.68rem; overflow: hidden; }
+.contactos div { background: #2f7d4f; color: #fff; font-weight: 700; padding: 3px 7px; }
+.contactos p { margin: 0; padding: 5px 7px; border-bottom: 1px solid #e3eee7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mail { position: absolute; left: 31%; top: 14%; width: 44%; height: 76%; background: #fff; border: 1px solid var(--linea); border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, .06); padding: 2.2% 2.8%; font-size: 0.72rem; color: var(--tenue); }
+.mail .campo { min-height: 1.5em; border-bottom: 1px solid var(--linea); margin-bottom: 0.45em; white-space: nowrap; overflow: hidden; }
+.mail .campo b { margin-right: 0.35em; }
+.mail .campo span, .mail .texto { color: var(--tinta); }
+.mail .texto { min-height: 3em; }
+.mail .enviar { position: absolute; right: 4%; bottom: 7%; padding: 0.35em 0.9em; border-radius: 7px; background: var(--petroleo); color: #fff; font-weight: 700; }
+.mano { position: absolute; left: 66%; top: 74%; font-size: 1.5rem; z-index: 4; }
+.interruptor { position: absolute; right: 3%; top: 5%; display: flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; color: var(--tenue); z-index: 3; }
+.interruptor span { position: relative; width: 34px; height: 19px; border-radius: 10px; background: var(--linea); }
+.interruptor span i { position: absolute; top: 3px; left: 3px; width: 13px; height: 13px; border-radius: 50%; background: #fff; }
+.enviados { position: absolute; right: 3%; top: 26%; width: 17%; height: 62%; border: 2px solid var(--petroleo); border-radius: 10px; background: #fff; text-align: center; font-size: 0.68rem; font-weight: 700; color: var(--petroleo); padding-top: 6%; }
+.enviados strong { display: block; font-size: 1.4rem; margin-top: 10%; }
+.sobre { position: absolute; left: 68%; top: 64%; width: 5%; aspect-ratio: 4 / 3; background: #fff; border: 2px solid var(--tenue); border-radius: 3px; opacity: 0; z-index: 3; }
+.sobre.auto { border-color: var(--verde); }
+
+@media (max-width: 720px) {
+  .hero .envoltura { grid-template-columns: 1fr; }
+  .caso .escena { aspect-ratio: 1 / 1; }
+  .contactos { left: 4%; top: 14%; width: 70%; height: 24%; }
+  .contactos p:nth-of-type(n+3) { display: none; }
+  .mail { left: 4%; top: 42%; width: 70%; height: 52%; }
+  .enviados { top: 42%; height: 52%; width: 20%; }
+  .mano { left: 56%; top: 84%; }
+  .sobre { left: 60%; top: 80%; width: 9%; }
+}

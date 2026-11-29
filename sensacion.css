@@ -1,0 +1,19 @@
+/* Capa de sensación: respuesta al tocar y curvas iguales en toda la página */
+:root { --curva: cubic-bezier(.2, .8, .2, 1); }
+.boton-wa { transition: transform .2s var(--curva), box-shadow .2s var(--curva), filter .2s var(--curva); }
+.boton-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(21, 38, 42, .2); }
+.boton-wa:active { transform: translateY(0) scale(.97); box-shadow: 0 2px 6px rgba(21, 38, 42, .18); filter: brightness(.97); transition-duration: .08s; }
+.boton-wa svg { transition: transform .25s var(--curva); }
+.boton-wa:hover svg { transform: rotate(-8deg) scale(1.08); }
+.sintomas input { transition: background .18s var(--curva), transform .18s var(--curva); }
+.sintomas input:active { transform: scale(.88); }
+.sintomas input:checked::before { animation: tilde .3s var(--curva); }
+@keyframes tilde { 0% { transform: scale(0); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.sintomas label { transition: color .18s var(--curva); }
+.sintomas label:hover { color: var(--petroleo); }
+.barra nav a, .pie a, .firma a { transition: color .18s var(--curva); }
+@media (prefers-reduced-motion: reduce) {
+  .boton-wa, .boton-wa svg, .sintomas input, .sintomas label { transition: none; }
+  .boton-wa:hover, .boton-wa:active, .boton-wa:hover svg { transform: none; }
+  .sintomas input:checked::before { animation: none; }
+}

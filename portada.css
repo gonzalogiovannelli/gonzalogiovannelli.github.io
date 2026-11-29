@@ -1,0 +1,608 @@
+/* Propuesta de composición: la página cuenta la transformación.
+   Arriba, el desorden del dueño: colores ajenos (verde de Excel, post-it, WhatsApp) y letra
+   a mano. Al bajar, el orden: solo la paleta de la marca y Figtree. Va encima de marca.css. */
+:root {
+  --mano: "Caveat", "Segoe Print", cursive;
+  --excel: #1F7A45;
+  --postit: #F9D9E0; /* rosa ajeno, como el "Antes" de los casos: el amarillo queda solo para el botón y los avisos */
+  /* Los "antes" de los casos van en papel rosa: el amarillo de la marca queda solo para WhatsApp y avisos. */
+  --postit-caso: #F9D9E0;
+  --wa-burbuja: #D9FDD3;
+  --wa-fondo: #EFEAE2;
+  --pdf: #C8372D;
+  --sombra-papel: 0 1px 2px rgba(21, 38, 42, .08), 0 10px 26px rgba(21, 38, 42, .13);
+}
+
+/* ---------- 1. El desorden ---------- */
+/* La mesa y el tablero son la misma superficie: el fondo se aclara hacia abajo sin corte,
+   para que los papeles crucen al tablero en vez de saltar de una seccion a otra. */
+.hero { background: linear-gradient(to bottom, var(--superficie) 0, var(--superficie) 62%, var(--blanco) 100%); color: var(--tinta); position: relative; z-index: 2; padding: clamp(2.5rem, 7vh, 4.5rem) 0 clamp(1rem, 3vh, 2rem); }
+.hero .envoltura { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.hero h1 { font-size: inherit; margin: 0; }
+.h1-a { display: block; font-weight: 800; font-size: clamp(2.5rem, 5.8vw, 4.9rem); line-height: .98; letter-spacing: -0.035em; text-wrap: balance; }
+/* Vuelta 80: en escritorio la bajada iba en petroleo a ~28 px y competia con el titulo.
+   Pasa a cuerpo grande en tinta (como en el celular desde la 57): un escalon claro
+   titulo > bajada > boton, y el boton sube. */
+.h1-b { display: block; margin-top: 1.1rem; font-weight: 500; font-size: clamp(1.15rem, 1.65vw, 1.35rem); line-height: 1.38; letter-spacing: -0.01em; color: var(--tinta); max-width: 38ch; }
+/* Vuelta 53: quien llega por recomendacion no sabe si esto es para un negocio como el suyo.
+   Una linea de para quien, pegada al boton, antes de pedirle que escriba. */
+.hero .para-quien { max-width: none; margin: 1.1rem 0 0; font-size: clamp(1rem, 1.3vw, 1.1rem); font-weight: 600; color: var(--tinta); }
+.hero .boton-wa { margin-top: 1.4rem; }
+.hero .micro { color: var(--tenue); max-width: none; }
+.hero .yo { color: var(--tinta); }
+.hero .yo img { border-color: var(--linea); }
+/* Confianza junto a la cara: foto que se reconoce y un respaldo que se puede comprobar */
+.hero .yo { align-items: center; line-height: 1.3; }
+.hero .yo img { width: 60px; height: 60px; flex: none; }
+.hero .yo a { display: block; width: fit-content; margin-top: .1rem; padding: .2rem 0; font-size: .92rem; font-weight: 600; color: var(--petroleo); text-decoration: underline; text-underline-offset: 3px; }
+.hero :focus-visible { outline-color: var(--tinta); }
+
+.mesa { position: relative; height: clamp(22rem, 38vw, 30rem); }
+.art { position: absolute; left: var(--x); top: var(--y); transform: rotate(var(--r)); background: var(--blanco); border-radius: 6px; box-shadow: var(--sombra-papel); font-size: .72rem; line-height: 1.35; color: var(--tinta); }
+.mano-nota { display: block; font: 700 1.15rem/1 var(--mano); font-style: normal; color: #B03A2E; transform: rotate(-6deg); margin-top: .35rem; }
+
+.hoja { width: 50%; overflow: hidden; }
+.hoja-t { background: var(--excel); color: #fff; font-weight: 700; padding: .4em .7em; }
+.hoja table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.hoja td { border: 1px solid #DCE6E0; padding: .3em .5em; text-align: right; white-space: nowrap; }
+.hoja td:first-child { text-align: left; color: var(--tenue); }
+.hoja .err { color: var(--pdf); font-weight: 700; }
+
+.postit { width: 32%; aspect-ratio: 1; background: var(--postit); border-radius: 2px; padding: .7em .8em; font: 700 clamp(1.15rem, 1.8vw, 1.45rem)/1.05 var(--mano); color: #3A3320; }
+
+.wa { width: 52%; padding: .55em; background: var(--wa-fondo); border-radius: 10px; }
+.wa-de { font-weight: 700; color: var(--tenue); margin: 0 0 .3em .2em; }
+.burbuja { background: var(--wa-burbuja); padding: .5em .65em; border-radius: 9px 9px 9px 2px; font-size: .8rem; }
+.hora { display: block; text-align: right; font-size: .62rem; color: #667B7E; margin-top: .15em; }
+
+.bandeja { width: 58%; overflow: hidden; }
+.bandeja .fila { display: flex; justify-content: space-between; gap: .6em; padding: .5em .7em; border-bottom: 1px solid #EDF1F0; white-space: nowrap; }
+.bandeja .fila b, .bandeja .fila span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.bandeja .fila span:last-child { color: var(--tenue); flex: none; }
+
+.ticket { width: 25%; padding: .7em .7em 1.2em; display: flex; flex-direction: column; gap: .15em; font-size: .64rem; font-variant-numeric: tabular-nums; border-radius: 2px;
+  -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - 6px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 10px 6px repeat-x;
+          mask: linear-gradient(#000, #000) top / 100% calc(100% - 6px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 10px 6px repeat-x; }
+
+.pdf { width: 30%; padding: .7em; display: flex; flex-direction: column; gap: .35em; }
+.pdf-b { align-self: flex-start; background: var(--pdf); color: #fff; font-weight: 800; font-size: .6rem; letter-spacing: .04em; padding: .15em .45em; border-radius: 3px; }
+.pdf-n { font-weight: 700; }
+.pdf i { display: block; height: .3em; border-radius: 2px; background: #E4EAE9; }
+.pdf i:nth-of-type(2) { width: 80%; } .pdf i:nth-of-type(3) { width: 60%; }
+
+/* ---------- 2. El orden ---------- */
+.orden { position: relative; z-index: 1; padding: clamp(3rem, 9vh, 6rem) 0; }
+.orden .envoltura { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.orden-texto { margin: 0; font-weight: 700; font-size: clamp(1.55rem, 2.8vw, 2.35rem); line-height: 1.18; letter-spacing: -0.015em; text-wrap: pretty; }
+/* Vuelta 31: el tablero es ilustración del orden, no un programa nuevo. Una línea debajo lo
+   ata a lo que el dueño ya usa, para que no despierte el miedo a que todo se complique. */
+.orden-pie { margin: 0; max-width: 46ch; font-size: .95rem; line-height: 1.45; color: var(--tenue); text-wrap: pretty; }
+@media (min-width: 721px) { .orden-pie { max-width: none; margin-top: -1rem; text-align: center; font-size: 1rem; } }
+@media (max-width: 720px) { .orden-pie { margin-top: -.25rem; } }
+/* Resaltador, no subrayado: en el celular una raya debajo se lee como enlace */
+.sub-ok, .sub-aviso { text-decoration: none; padding: 0 .08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.sub-ok { background: linear-gradient(transparent 58%, rgba(26, 122, 80, .24) 58%, rgba(26, 122, 80, .24) 94%, transparent 94%); }
+.sub-aviso { background: linear-gradient(transparent 58%, rgba(242, 179, 61, .5) 58%, rgba(242, 179, 61, .5) 94%, transparent 94%); }
+
+.panel { background: var(--blanco); border: 2px solid var(--petroleo); border-radius: 16px; overflow: hidden; box-shadow: 0 22px 50px rgba(14, 92, 99, .16); }
+.panel-cab { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem 1rem; background: var(--petroleo); color: var(--blanco); }
+.panel-cab b { font-size: .95rem; }
+.panel .senales { margin: 0; }
+.panel .estado { color: var(--verde); }
+.panel .aviso { color: var(--tinta); }
+/* Vuelta 63: mientras los papeles vuelan, el tablero no dice "Funcionando": dice
+   "Ordenando…" en petróleo con punto hueco (pendiente, como el cierre) y pasa a verde
+   cuando aterriza el último. Sin JS o con movimiento reducido queda oculto: tablero armado. */
+.panel .armando { color: var(--petroleo); opacity: 0; visibility: hidden; }
+.panel .senales > div { background: var(--blanco); border-radius: 99px; padding: .3em .75em; font-size: .74rem; white-space: nowrap; justify-self: end; }
+.widgets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; padding: 1rem; }
+.widget { border: 1.5px dashed var(--linea); border-radius: 10px; min-height: 5.8rem; }
+.w-in { height: calc(100% + 3px); margin: -1.5px; display: flex; flex-direction: column; gap: .3rem; padding: .7rem .8rem; background: var(--superficie); border: 1.5px solid transparent; border-radius: 10px; transition: background .2s, border-color .2s; }
+.w-et { font-size: .72rem; font-weight: 600; color: var(--tenue); }
+.w-val { display: flex; align-items: center; gap: .35rem; font-size: 1.1rem; font-weight: 800; line-height: 1.15; }
+.w-pie { font-size: .7rem; color: var(--tenue); margin-top: auto; }
+.tick { color: var(--verde); font-weight: 800; }
+.mini { display: flex; align-items: flex-end; gap: 3px; height: 1.5rem; }
+.mini i { flex: 1; background: var(--petroleo); border-radius: 2px 2px 0 0; }
+.barra-h { display: block; height: .45rem; border-radius: 99px; background: var(--linea); overflow: hidden; }
+.barra-h i { display: block; height: 100%; background: var(--petroleo); border-radius: 99px; }
+.w-falla { display: none; }
+.widget.falla .w-in { border-color: var(--amarillo); background: #FFF6E3; }
+.widget.falla .w-ok { display: none; }
+.widget.falla .w-falla { display: flex; }
+.widget.falla .w-pie.w-falla { align-items: center; gap: .45rem; color: var(--tinta); font-weight: 600; }
+/* El dueño responde al aviso: el mando se ve, no solo se mira */
+/* Vuelta 42: la respuesta del dueño se dibuja como un mensaje que él mandó (globo a la
+   derecha, esquina de cola, sin borde de píldora), no como un botón que habría que tocar. */
+.widget.falla .w-tu { align-self: flex-end; flex-direction: column; align-items: flex-start; gap: .05rem; margin-top: .25rem; padding: .3em .7em .35em; font-size: .8rem; font-weight: 700; line-height: 1.2; color: var(--tinta); background: var(--blanco); border: 0; border-radius: 10px 10px 2px 10px; box-shadow: 0 1px 2px rgba(21,38,42,.18); }
+.widget.falla .w-tu-et { font-size: .64rem; font-weight: 600; color: var(--tenue); }
+/* Vuelta 45: el tablero tenía tres recuadros de una sola palabra y la nota del stock
+   empujada al fondo: el orden se leía vacío, como un panel de demostración. Cada recuadro
+   lleva ahora el rastro del papel del que viene (el Excel, el WhatsApp del socio, el PDF
+   sin marzo) y la nota va pegada al dato, no al borde de abajo. */
+.widget:not(.falla) .w-pie { margin-top: 0; }
+@media (min-width: 721px) { .widget.falla .w-tu { font-size: .9rem; } .widget.falla .w-tu-et { font-size: .7rem; } }
+
+/* Vuelta 21: en escritorio el tablero es la llegada del concepto, no un componente al lado
+   del titular. La frase va encima en una banda y el tablero ocupa todo el ancho, a una
+   escala mayor que la mesa de arriba, con más aire antes y después. */
+@media (min-width: 721px) {
+  .orden { padding: clamp(4rem, 12vh, 7.5rem) 0 clamp(4.5rem, 13vh, 8rem); }
+  .orden .envoltura { grid-template-columns: minmax(0, 1fr); gap: clamp(1.75rem, 3.5vw, 2.75rem); justify-items: center; }
+  .orden-texto { max-width: 34ch; text-align: center; text-wrap: balance; }
+  /* Vuelta 22: los papeles en vuelo pasan por detrás de la frase, no por encima. .orden deja
+     de crear su propio apilamiento y solo la frase sube sobre la mesa (z 3 contra el 2 del
+     hero); el tablero sigue debajo, así los papeles aterrizan encima de su recuadro. El fondo
+     blanco tapa el papel que cruza, para que la promesa se lea entera mientras se baja. */
+  .orden { z-index: auto; }
+  .orden-texto { position: relative; z-index: 3; background: var(--blanco); padding: .35em .8em; border-radius: 14px; }
+  .panel { width: 100%; }
+  .panel-cab { padding: 1rem 1.4rem; }
+  .panel-cab b { font-size: 1.15rem; }
+  .panel .senales > div { font-size: .82rem; }
+  .widgets { gap: 1rem; padding: 1.4rem; }
+  .widget { min-height: 7.6rem; }
+  .w-in { padding: 1rem 1.15rem; gap: .45rem; }
+  .w-et { font-size: .85rem; }
+  .w-val { font-size: 1.5rem; }
+  .w-pie { font-size: .82rem; }
+  .mini { height: 2.2rem; }
+  .barra-h { height: .6rem; }
+  /* Vuelta 40: el tablero entra en pantalla mientras los papeles vuelan. Antes la frase iba
+     arriba con 96 px de aire, y el tablero quedaba fuera de pantalla durante casi todo el
+     vuelo: se veían papeles cayendo hacia un hueco blanco. Ahora el tablero va primero, casi
+     pegado a la mesa (su cabecera asoma ya en la primera pantalla), y la frase queda debajo
+     como lectura de lo que se acaba de ver. El orden del HTML no cambia. */
+  .orden { padding-top: clamp(1rem, 3vh, 1.75rem); }
+  .orden-texto { order: 1; }
+  .orden-pie { order: 2; }
+  /* Vuelta 50: la frase es la lectura del tablero, no un cartel aparte. Con el tablero
+     primero (vuelta 40) ningún papel cruza ya la frase, así que sobra el fondo blanco de la
+     vuelta 22: sobre la sombra del tablero se veía como una caja fantasma. Y el aire de
+     abajo baja a la mitad: unos 200 px de blanco muerto antes de "¿Te suena?". */
+  .orden-texto { background: none; padding: 0; border-radius: 0; }
+  .orden { padding-bottom: clamp(2rem, 6vh, 3.5rem); }
+}
+/* Vuelta 50: en el celular también primero la prueba y después la frase. Antes "Tú sigues
+   al mando" se leía antes de ver el tablero que lo demuestra. El orden del HTML no cambia. */
+@media (max-width: 720px) {
+  .orden-texto { order: 1; }
+  .orden-pie { order: 2; margin-top: -.5rem; }
+}
+/* Vuelta 68: la frase deja el rotulador (recurso de cualquier landing) y habla el idioma del
+   tablero que tiene encima: punto verde antes de "ves qué está funcionando" y punto amarillo
+   antes del aviso, las mismas señales de "Funcionando" y de Facturas. Así la frase es la
+   leyenda del tablero, no un cartel. En escritorio deja de ser el único bloque centrado:
+   va alineada al borde izquierdo del tablero, igual que el resto de la página. El punto es
+   texto (no inline-block) para que nunca quede solo al final de un renglón. Cada mitad va
+   en su renglón, como la leyenda de un programa. */
+.sub-ok, .sub-aviso { display: block; background: none; padding: 0; }
+.sub-ok::before, .sub-aviso::before { content: "\25CF"; font-size: .9em; line-height: 0; vertical-align: .04em; margin-right: .3em; }
+.sub-ok::before { color: var(--verde); }
+.sub-aviso::before { color: var(--amarillo); }
+@media (min-width: 721px) {
+  .orden-texto { justify-self: start; text-align: left; max-width: 36ch; text-wrap: pretty; }
+  .orden-pie { justify-self: start; text-align: left; margin-top: -1.25rem; }
+}
+/* Vuelta 72: título y leyenda con dos tamaños. Las tres líneas iban a tamaño de titular
+   (unos 34 px) y la leyenda parecía una lista de viñetas gigante, con un salto brusco a la
+   nota de 14-16 px. Ahora "Tú sigues al mando:" queda grande y las dos señales bajan a
+   cuerpo grande, como la leyenda de lo que se ve arriba. */
+.sub-ok, .sub-aviso { font-size: clamp(1.08rem, 1.5vw, 1.3rem); font-weight: 600; line-height: 1.4; letter-spacing: 0; }
+.sub-ok { margin-top: .5rem; }
+.sub-ok::before, .sub-aviso::before { font-size: 1.05em; margin-right: .45em; }
+
+/* ---------- ¿Te suena? ---------- */
+.suena .envoltura { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+/* Un solo nivel para todos los títulos de sección (unos 30 px en celular, 41 en escritorio) */
+h2, .suena h2, .cierre h2 { font-size: clamp(1.85rem, 3.3vw, 2.6rem); }
+.lista { background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px; padding: .4rem 1.4rem 1.4rem; box-shadow: 0 10px 30px rgba(21, 38, 42, .06); }
+.lista .sintomas li:last-child { border-bottom: 0; }
+/* Los dolores ya no reabren la mesa: son recuadros del tablero (orden), en una ventana como la del tablero.
+   Al marcarlos, el recuadro se activa con el filete petróleo. */
+.suena .lista { background: var(--blanco); border: 2px solid var(--petroleo); border-radius: 16px; box-shadow: 0 16px 40px rgba(14, 92, 99, .12); padding: clamp(.8rem, 2vw, 1.1rem); }
+.lista .sintomas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; max-width: none; }
+.lista .sintomas li { border-bottom: 0; background: var(--superficie); color: var(--tinta); border-radius: 10px; border-left: 4px solid transparent; transition: background .2s, border-color .2s; }
+.lista .sintomas label { padding: .9rem 1rem; height: 100%; box-sizing: border-box; font: 600 clamp(1.02rem, 1.4vw, 1.1rem)/1.4 var(--letra); }
+.lista .sintomas li:has(:checked) { background: var(--blanco); border-left-color: var(--petroleo); outline: 1px solid var(--linea); }
+.suena .lista .nota { margin: 1.1rem .3rem 0; }
+.suena .lista .despues-suena { margin: .9rem .3rem .2rem; }
+@media (max-width: 700px) { .lista .sintomas { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .lista .sintomas li { transition: none; } }
+/* Vuelta 59: el título iba solo en una columna angosta, con media columna vacía debajo, y en
+   el celular quedaba al pie de la pantalla sin ninguna casilla a la vista. Ahora el título va
+   encima y las casillas son la protagonista a todo el ancho; en el celular la sección arranca
+   más cerca, para que título y primera casilla se vean juntos. */
+.suena .envoltura { grid-template-columns: 1fr; gap: 0; }
+.suena h2 { margin-bottom: 1.1rem; }
+@media (min-width: 721px) { .suena .lista .sintomas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 720px) { section.suena { padding-top: 1.75rem; } }
+
+/* ---------- Casos como objetos ---------- */
+.casos { gap: clamp(1.5rem, 4vw, 2.5rem); }
+/* Cada caso es una ventana del mismo programa que el tablero: borde y cabecera petróleo,
+   el dibujo siempre a la izquierda sobre superficie y el texto a la derecha. Sin zigzag. */
+.caso { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 0; align-items: stretch; background: var(--blanco); border: 1.5px solid var(--petroleo); border-top: 6px solid var(--petroleo); border-radius: 16px; padding: 0; overflow: hidden; box-shadow: 0 14px 34px rgba(14, 92, 99, .10); }
+.caso .caso-txt { padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2.25rem); align-self: center; }
+.caso .objeto { border-radius: 0; border-right: 1px solid var(--linea); }
+.caso h3 { margin: 0 0 1.1rem; font-size: clamp(1.2rem, 1.9vw, 1.45rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
+/* El mismo gesto que arriba: el antes es un papel de la mesa, el después un recuadro del tablero */
+.caso .antes, .caso .despues { margin: 0; font-size: 1.02rem; }
+.caso .antes { max-width: 26rem; padding: .8rem 1rem .9rem; background: var(--postit-caso); border-radius: 2px; box-shadow: var(--sombra-papel); color: #3A3320; transform: rotate(-1.5deg); margin-bottom: 1rem; }
+.caso .despues { padding: .8rem 1rem .9rem; background: var(--superficie); border: 1.5px solid var(--linea); border-left: 4px solid var(--verde); border-radius: 10px; color: var(--tinta); }
+.objeto { display: grid; place-items: center; min-height: 17rem; padding: clamp(1.25rem, 3.5vw, 2.25rem); background: var(--superficie); border-radius: 18px; }
+.ilustra { margin: 2.5rem 0 0; font-size: .85rem; color: var(--tenue); }
+
+.informe { position: relative; width: min(100%, 21rem); background: var(--blanco); border-radius: 6px; box-shadow: var(--sombra-papel); padding: 1.1rem 1.2rem 1rem; font-size: .82rem; transform: rotate(-1.5deg); }
+.inf-cab { display: flex; align-items: center; gap: .5rem; margin-bottom: .8rem; }
+.inf-hora { margin-left: auto; color: var(--tenue); font-size: .72rem; }
+.informe table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.informe th { text-align: left; font-size: .68rem; color: var(--tenue); font-weight: 600; padding-bottom: .3rem; border-bottom: 1px solid var(--linea); }
+.informe td { padding: .45rem 0; border-bottom: 1px solid #EDF1F0; }
+.sello { position: absolute; right: .9rem; bottom: .55rem; padding: .15em .6em; border: 3px solid var(--verde); border-radius: 6px; color: var(--verde); font-weight: 800; font-size: 1.15rem; letter-spacing: .06em; text-transform: uppercase; transform: rotate(-12deg); opacity: .9; }
+.inf-pie { margin-top: .8rem; padding-right: 6.5rem; font-size: .72rem; font-weight: 600; color: var(--petroleo); }
+
+.movil { width: 15rem; background: var(--blanco); border: 8px solid var(--tinta); border-radius: 26px; padding: .9rem .9rem 1.1rem; box-shadow: var(--sombra-papel); font-size: .8rem; display: flex; flex-direction: column; gap: .55rem; }
+.mv-cab { font-weight: 700; color: var(--petroleo); }
+.mv-grande { background: var(--superficie); border-radius: 10px; padding: .6rem .7rem; display: grid; }
+.mv-grande span { font-size: .7rem; color: var(--tenue); font-weight: 600; }
+.mv-grande b { font-size: 2rem; line-height: 1; letter-spacing: -0.02em; }
+.mv-grande small { color: var(--tenue); }
+.mv-et { font-size: .7rem; font-weight: 600; color: var(--tenue); margin-top: .2rem; }
+.mv-fila { display: grid; grid-template-columns: 5.2rem 1fr 1.4rem; align-items: center; gap: .5rem; font-variant-numeric: tabular-nums; }
+.mv-fila b { text-align: right; }
+.mv-ok { color: var(--verde); font-weight: 700; font-size: .74rem; display: flex; align-items: center; }
+
+.objeto .escena { margin: 0; aspect-ratio: 4 / 3; box-shadow: var(--sombra-papel); border: 0; }
+
+/* ---------- Cómo trabajo: pasa por WhatsApp ---------- */
+.pasos-s .envoltura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 21rem); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.pasos-s .pasos { grid-template-columns: 1fr; gap: 0; }
+.pasos-s .pasos li { border: 0; border-radius: 0; padding: 0 0 1.4rem 3.2rem; position: relative; }
+.pasos-s .pasos li::before { position: absolute; left: 0; top: -.1rem; margin: 0; font-size: 2rem; }
+.pasos-s .pasos li:not(:last-child)::after { content: ""; position: absolute; left: .55rem; top: 2.3rem; bottom: .4rem; width: 2px; background: var(--linea); }
+/* Vuelta 55: el aviso del paso 3 habla el mismo código que el tablero: punto amarillo y
+   texto en tinta, como "Te avisé a las 9:12". El verde queda solo para lo que funciona */
+.pasos-s .pasos-aviso { color: var(--tinta); font-weight: 600; white-space: nowrap; }
+.pasos-s .pasos-aviso .senal-aviso { display: inline-block; margin-right: .4em; vertical-align: .05em; }
+/* Vuelta 65: los pasos dejan de ser la lista 1-2-3 de cualquier web de servicios y hablan el
+   código de estados del tablero: punto hueco en petróleo mientras se arma (como "Ordenando…"
+   y "Lo tuyo: por armar") y punto verde cuando queda funcionando. La línea los une. */
+.pasos-s .pasos li { padding-left: 2.4rem; }
+.pasos-s .pasos li::before { content: ""; left: .05rem; top: .22rem; width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 2px solid var(--petroleo); background: var(--blanco); box-sizing: border-box; }
+.pasos-s .pasos li:last-child::before { background: var(--verde); border-color: var(--verde); box-shadow: 0 0 0 4px rgba(26, 122, 80, .15); }
+.pasos-s .pasos li:not(:last-child)::after { left: calc(.625rem - 1px); top: 1.6rem; bottom: .05rem; }
+
+.telefono { background: var(--superficie); border: 9px solid var(--tinta); border-radius: 30px; overflow: hidden; box-shadow: 0 24px 50px rgba(21, 38, 42, .18); font-size: .84rem; }
+.telefono .b.cliente { background: #DCEBEA; }
+.tel-cab { display: flex; align-items: center; gap: .55rem; padding: .65rem .8rem; background: var(--petroleo); color: var(--blanco); font-weight: 700; font-size: .85rem; }
+.tel-cab img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+.chat { display: flex; flex-direction: column; gap: .55rem; padding: .9rem .75rem 1.2rem; }
+.b { max-width: 86%; padding: .5em .7em; border-radius: 10px; background: var(--blanco); box-shadow: 0 1px 1px rgba(0, 0, 0, .07); line-height: 1.35; }
+.b small { display: block; text-align: right; font-size: .64rem; color: #667B7E; margin-top: .15em; }
+.b.cliente { align-self: flex-end; background: var(--wa-burbuja); border-top-right-radius: 2px; }
+.b.gonzalo { align-self: flex-start; border-top-left-radius: 2px; }
+.b.sistema { align-self: stretch; max-width: none; border-left: 4px solid var(--amarillo); display: block; }
+.b.sistema .senal-aviso { display: inline-block; margin-right: .4em; vertical-align: .05em; }
+.separador { align-self: center; font-size: .68rem; font-weight: 600; color: var(--tenue); background: rgba(255, 255, 255, .7); padding: .2em .7em; border-radius: 6px; }
+
+/* Textos cortos: la idea en negrita, el apoyo en tenue */
+.caso .antes b, .caso .despues b { color: var(--tinta); font-weight: 700; }
+.caso .antes span { color: #3A3320; }
+.caso .antes b { display: block; font: 700 1.5rem/1.1 var(--mano); color: #3A3320; }
+.caso .despues span { color: var(--petroleo); }
+/* Lo que conviene saber (vuelta 54): una ventana más del programa, como el tablero y los casos.
+   Cabecera petróleo, filas de ficha (etiqueta tenue a la izquierda, valor en negrita y apoyo debajo)
+   y el pie en superficie. Dos columnas, no tres: el apoyo va bajo su valor.
+   Vuelta 62: la ventana ocupa el ancho de la retícula como las demás; el texto sigue tope 46rem. */
+.ficha { max-width: none; background: var(--blanco); border: 1.5px solid var(--petroleo); border-radius: 16px; overflow: hidden; box-shadow: 0 14px 34px rgba(14, 92, 99, .10); }
+.ficha-cab { padding: .8rem 1.4rem; background: var(--petroleo); color: var(--blanco); }
+.ficha-cab b { font-size: .95rem; }
+.ficha .saber { display: block; max-width: none; margin: 0; padding: 0 1.4rem; background: none; border: 0; border-radius: 0; }
+.ficha .saber li { display: grid; grid-template-columns: 9.5rem minmax(0, 46rem); column-gap: 1.75rem; row-gap: .25rem; align-items: baseline; padding: 1.15rem 0; border-top: 0; border-bottom: 1px solid var(--linea); color: var(--tenue); font-size: 1.05rem; line-height: 1.5; }
+.ficha .saber strong { grid-row: span 2; display: block; font-size: .95rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--tenue); margin: 0; }
+.ficha .saber b { display: block; font-size: clamp(1.15rem, 1.6vw, 1.3rem); font-weight: 800; line-height: 1.25; color: var(--tinta); margin: 0; }
+.ficha .saber li.saber-pie { display: block; margin: 0 -1.4rem; padding: .9rem 1.4rem; border-bottom: 0; background: var(--superficie); font-size: 1.05rem; font-weight: 600; color: var(--tinta); }
+.pasos-s .pasos strong { display: block; font-size: 1.1rem; }
+
+/* El dibujo del tercer caso es solo el después: sin rótulos ni interruptor (el antes ya es el papel rosa) */
+.caso .escena .etiqueta, .caso .escena .interruptor, .caso .escena .mano { display: none; }
+
+/* ---------- Cierre: el sistema, en petróleo ---------- */
+.cierre { background: var(--petroleo); color: var(--blanco); }
+.cierre h2 { max-width: 18ch; }
+/* El cierre es la ventana del propio tablero, "Tu negocio, hoy", con lo del visitante todavía por
+   armar: estado neutro en petróleo con punto hueco, porque el verde es solo para lo que funciona
+   (vuelta 61); el amarillo solo en el botón (vuelta 49). Sobre el petróleo, la ventana va en blanco. */
+.cierre-panel { background: var(--blanco); color: var(--tinta); border-radius: 16px; overflow: hidden; box-shadow: 0 22px 50px rgba(0, 0, 0, .22); }
+.cierre-cab { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; padding: .8rem 1.4rem; background: var(--superficie); border-bottom: 1px solid var(--linea); }
+.cierre-cab b { font-size: .95rem; color: var(--petroleo); }
+.cierre-aviso { display: inline-flex; align-items: center; gap: .5em; background: var(--blanco); border: 1px solid var(--linea); border-radius: 99px; padding: .3em .8em; font-size: .8rem; font-weight: 600; color: var(--petroleo); white-space: nowrap; }
+.cierre-hueco, .panel-hueco { width: .62em; height: .62em; border-radius: 50%; border: 2px solid var(--petroleo); box-sizing: border-box; flex: none; }
+.cierre-cuerpo { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); align-items: end; padding: clamp(1.4rem, 4vw, 2.6rem) clamp(1.2rem, 4vw, 2.6rem); }
+.cierre .bajada, .cierre .correo { color: var(--tenue); }
+.cierre .firma { margin-top: 0; }
+.cierre .firma a, .cierre .correo a { color: var(--petroleo); }
+@media (max-width: 720px) { .cierre-cuerpo { grid-template-columns: 1fr; } .cierre-cab { padding: .7rem 1rem; } }
+section.bloque + section.cierre { border-top: 0; }
+
+@media (max-width: 720px) {
+  .hero .envoltura, .orden .envoltura, .suena .envoltura, .caso, .pasos-s .envoltura { grid-template-columns: 1fr; }
+  /* Vuelta 41: en el celular el caso se lee primero como prueba (quién, antes, después) y la
+     pantalla de ejemplo va debajo, como ilustración de lo que ya se leyó. */
+  .caso .caso-txt { order: -1; }
+  .caso .objeto { border-right: 0; border-top: 1px solid var(--linea); }
+  /* La mesa entera tiene que entrar en la primera pantalla del celular: el concepto empieza
+     por el desorden. Se compacta el aire de arriba y la mesa, y ningún papel se sale del margen. */
+  .hero { padding-top: 1.5rem; }
+  .hero .para-quien { margin-top: .8rem; }
+  .hero .boton-wa { margin-top: 1.1rem; }
+  .hero .yo { margin-top: 1.1rem; }
+  /* Vuelta 57: seis niveles de texto empujaban la mesa al pliegue y la cortaban. La bajada
+     deja de ser un segundo titular (tinta, más chica) y la foto se achica, para que los
+     cuatro papeles entren enteros en la primera pantalla sin mover el botón. */
+  .hero { padding-top: 1.1rem; }
+  .h1-b { margin-top: .65rem; font-size: 1.1rem; line-height: 1.32; color: var(--tinta); }
+  .hero .yo { margin-top: .9rem; }
+  .hero .yo img { width: 46px; height: 46px; }
+  .mesa { height: 17.5rem; margin-top: 0; }
+  .art { font-size: .64rem; }
+  .mano-nota { font-size: 1rem; }
+  .orden { padding: clamp(1.25rem, 3vh, 2rem) 0 clamp(.25rem, 1vh, .75rem); }
+  .hoja { width: 62%; } .postit { width: 36%; } .wa { width: 58%; } .bandeja { width: 66%; } .ticket { left: 68%; width: 29%; } .pdf { width: 34%; }
+  .burbuja { font-size: .72rem; } .postit { font-size: 1.05rem; }
+  /* Vuelta 46: seis papeles en 358 px se pisaban (el ticket tapaba la hora del WhatsApp, la
+     bandeja cortaba "Los necesito hoy") y la mesa se leia como un bloque apretado. En el
+     celular quedan cuatro, a mas escala y sin taparse el texto; el ticket y el PDF siguen en
+     escritorio. Sus recuadros del tablero se llenan igual al bajar. */
+  .mesa .ticket, .mesa .pdf { display: none; }
+  .mesa .art { font-size: .7rem; }
+  .mesa .hoja { left: 0; top: 0; width: 60%; }
+  .mesa .postit { left: 64%; top: 1%; width: 34%; font-size: 1.15rem; }
+  .mesa .wa { left: 36%; top: 43%; width: 62%; }
+  .mesa .bandeja { left: 1%; top: 74%; width: 60%; }
+  .mesa .burbuja { font-size: .8rem; }
+  .widgets { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .8rem; gap: .6rem; }
+  .panel-cab b { font-size: .85rem; }
+  .objeto { min-height: 0; }
+  .objeto .escena { aspect-ratio: 1 / 1; }
+  /* Vuelta 47: en el celular cada caso ocupaba casi dos pantallas porque la pantalla de
+     ejemplo iba a tamaño completo, y el sello de remate quedaba bajo la barra fija. La
+     prueba es el texto; el dibujo baja a miniatura para que caso y sello entren juntos. */
+  .caso h3 { text-wrap: balance; }
+  .caso .objeto { padding: .9rem 1rem 1rem; }
+  .caso .objeto .informe, .caso .objeto .movil { zoom: .8; }
+  .caso .objeto .escena { aspect-ratio: 5 / 4; }
+  .telefono { max-width: 21rem; width: 100%; margin: 0 auto; }
+  .ficha-cab { padding: .7rem 1rem; }
+  .ficha .saber { padding: 0 1rem; }
+  .ficha .saber li { grid-template-columns: 1fr; row-gap: .2rem; padding: .95rem 0; }
+  .ficha .saber strong { grid-row: auto; }
+  .ficha .saber li.saber-pie { margin: 0 -1rem; padding: .85rem 1rem; }
+}
+.hero .micro strong { color: var(--tinta); font-weight: 650; }
+
+/* Vuelta 56: cada "Después" lleva el mismo estado del tablero ("Funcionando", punto verde),
+   para que el sistema que el dueño ve se repita como prueba en los tres casos. */
+.caso .despues { position: relative; }
+.caso .despues .caso-estado { position: absolute; top: .7rem; right: .8rem; display: inline-flex; align-items: center; gap: .45em; font-style: normal; font-size: .76rem; font-weight: 700; color: var(--verde); background: var(--blanco); border: 1px solid var(--linea); border-radius: 99px; padding: .2em .7em; line-height: 1.3; white-space: nowrap; }
+.caso .despues .caso-estado .senal-ok { margin-right: 0; width: .5rem; height: .5rem; }
+
+/* Vuelta 58: en el celular los rótulos del tablero iban a 11 px en gris y el dueño de 55
+   años tenía que forzar la vista; si el ejemplo cuesta, piensa que el sistema también. Solo
+   en celular, rótulo y nota suben a casi 13 px con más interlineado; el contenido no cambia. */
+@media (max-width: 720px) {
+  .w-et { font-size: .8rem; }
+  .w-pie { font-size: .8rem; line-height: 1.35; }
+  .widget.falla .w-tu { font-size: .86rem; }
+  .widget.falla .w-tu-et { font-size: .72rem; }
+}
+
+/* Vuelta 60: la pantalla del caso del restaurante era un teléfono de app de catálogo, ajeno
+   al tablero. Ahora es un trozo del mismo "Tu negocio, hoy" (cabecera petróleo, recuadros
+   en superficie), para que el caso se lea como el mismo sistema aplicado a ese negocio. */
+.mini-tab { width: min(100%, 19rem); background: var(--blanco); border: 1.5px solid var(--petroleo); border-radius: 12px; overflow: hidden; box-shadow: var(--sombra-papel); font-size: .8rem; }
+.mt-cab { padding: .6rem .85rem; background: var(--petroleo); color: var(--blanco); font-size: .85rem; }
+.mt-cuerpo { display: grid; gap: .55rem; padding: .7rem; }
+.mt-rec { display: flex; flex-direction: column; gap: .3rem; padding: .65rem .75rem; background: var(--superficie); border-radius: 9px; }
+.mt-et { font-size: .74rem; font-weight: 600; color: var(--tenue); }
+.mt-val { font-size: 1.6rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; color: var(--tinta); }
+.mt-val small { font-size: .8rem; font-weight: 600; color: var(--tenue); letter-spacing: 0; }
+.mt-pie { font-size: .74rem; color: var(--tenue); }
+.mt-fila { display: grid; grid-template-columns: 5.2rem 1fr 1.4rem; align-items: center; gap: .5rem; font-variant-numeric: tabular-nums; color: var(--tinta); }
+.mt-fila b { text-align: right; }
+@media (max-width: 720px) { .caso .objeto .mini-tab { zoom: .9; } }
+
+/* Vuelta 69: junto al botón del medio, las dos condiciones que responden "perder el control"
+   (mismas frases de "Lo que conviene saber"), en tenue para no competir con el botón. */
+.suena .despues-suena .suena-garantia { margin: .6rem 0 0; max-width: 34rem; font-size: .95rem; line-height: 1.45; color: var(--tenue); }
+
+/* Vuelta 70: en el celular cada caso apilaba texto y pantalla, y los tres juntos eran más de
+   dos pantallas sin botón a la vista. La prueba es el texto (antes y después); de las tres
+   pantallas queda solo la del caso 2, el trozo de tablero que ata con "Tu negocio, hoy".
+   En escritorio siguen las tres, al costado, sin costar alto.
+   Vuelta 81: sin pantalla, los casos 1 y 3 quedaban en texto y el "después" ordenado solo se
+   veía en uno de tres. Vuelven como recorte bajo, no como pantalla entera: del informe, la
+   cabecera y el sello "Conciliado" (sin la tabla); del correo, los contactos y "Enviados 4"
+   (sin el formulario). Así el orden se ve en los tres casos sin devolver el alto que la 70 quitó. */
+@media (max-width: 720px) {
+  .casos .caso:nth-child(1) .objeto, .casos .caso:nth-child(3) .objeto { padding: .7rem 1rem .8rem; }
+  .caso .objeto .informe table { display: none; }
+  .caso .objeto .informe .inf-cab { margin-bottom: 1.6rem; }
+  .caso .objeto .escena { aspect-ratio: auto; height: 8.5rem; }
+  .caso .escena .mail, .caso .escena .sobre { display: none; }
+  .caso .escena .contactos { left: 4%; top: 12%; width: 58%; height: 76%; }
+  .caso .escena .contactos p:nth-of-type(n+3) { display: block; }
+  .caso .escena .enviados { right: 4%; top: 12%; width: 30%; height: 76%; padding-top: .55rem; }
+}
+
+/* Vuelta 73: el recuadro de Facturas se leía como un chat cifrado ("Falta 1", un globo
+   "Respondiste" flotando abajo a la derecha) y estiraba su fila, dejando media tarjeta vacía
+   en Stock e Informe. Ahora dice qué falta y quién respondió, y la respuesta va en línea bajo
+   el aviso, como un renglón más del recuadro: el mando se lee de arriba abajo. */
+.widget.falla .w-tu { align-self: stretch; flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: .3em; row-gap: 0; margin-top: 0; padding: 0; font-size: .78rem; background: none; border-radius: 0; box-shadow: none; }
+.widget.falla .w-tu-et { font-size: inherit; font-weight: 500; }
+.widget.falla .w-pie.w-falla { margin-top: 0; }
+@media (min-width: 721px) { .widget.falla .w-tu { font-size: .82rem; } .widget.falla .w-tu-et { font-size: inherit; } }
+@media (max-width: 720px) { .widget.falla .w-tu { font-size: .8rem; line-height: 1.35; } .widget.falla .w-tu-et { font-size: inherit; } }
+
+/* Vuelta 76: "Cómo trabajo" y "Lo que conviene saber" eran dos secciones seguidas que se
+   repetían ("mismo día", "no te compromete") y alargaban el final en el celular. La ficha
+   "Antes de empezar" pasa a ocupar el lugar del teléfono de chat, al lado de los pasos: una
+   sola sección, con la ventana del programa respondiendo costo, accesos y salida. */
+.pasos-s .envoltura { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); align-items: start; }
+.pasos-s .ficha { margin-top: .4rem; }
+.pasos-s .ficha .saber li:not(.saber-pie) { grid-template-columns: 1fr; row-gap: .2rem; padding: 1rem 0; font-size: 1rem; }
+.pasos-s .ficha .saber strong { grid-row: auto; }
+.pasos-s .ficha .saber b { font-size: 1.15rem; }
+@media (max-width: 720px) { .pasos-s .envoltura { grid-template-columns: 1fr; } .pasos-s .ficha { margin-top: 0; } }
+
+/* Vuelta 82: la prueba real (tres casos) estaba a media página y arriba solo había LinkedIn.
+   Un segundo enlace, en el mismo renglón que LinkedIn, salta a los casos sin sumar alto. */
+.hero .yo-enlaces { display: flex; flex-wrap: wrap; column-gap: 1rem; }
+.hero .yo-enlaces a { display: inline-block; }
+#casos { scroll-margin-top: 1rem; }
+
+/* Vuelta 83: en el celular, donde se abre casi siempre, la primera vista era solo texto y la
+   mesa quedaba debajo del botón y la cara, a media pantalla. La mesa sube, compacta, justo
+   debajo del título: el desorden se ve antes que la promesa, y botón y cara siguen en la
+   primera pantalla. Mismo orden en el HTML; solo cambia el orden visual. */
+@media (max-width: 720px) {
+  .hero .envoltura { row-gap: 0; }
+  .hero-texto { display: contents; }
+  .hero-texto > * { order: 2; }
+  .hero h1 { order: 0; }
+  .hero .mesa { order: 1; height: 12.5rem; margin: .8rem 0 0; }
+  .hero .boton-wa { justify-self: start; }
+  .mesa .hoja { left: 0; top: 0; width: 56%; }
+  .mesa .postit { left: 62%; top: 0; width: 35%; font-size: 1.05rem; }
+  .mesa .bandeja { left: 1%; top: 63%; width: 47%; }
+  .mesa .wa { left: 45%; top: 46%; width: 55%; z-index: 1; }
+  .mesa .burbuja { font-size: .74rem; }
+}
+
+/* Vuelta 85: la 83 metió la mesa entre la bajada y "Para pymes", y la respuesta a "¿esto es
+   para alguien como yo?" quedó escondida bajo los papeles, pegada al botón. En el celular
+   "Para pymes" vuelve a ir pegada a la bajada, antes de la mesa: quién es el cliente se lee
+   en la primera frase, y después el desorden. Mismo HTML; solo cambia el orden visual. */
+@media (max-width: 720px) {
+  .hero .para-quien { order: 0; margin-top: .55rem; }
+  .hero .boton-wa { margin-top: 1.6rem; }
+}
+
+/* Vuelta 86: en el celular el aviso de Facturas (la única prueba visible de "Tú sigues al
+   mando": te avisé, tú respondiste) quedaba cuarto, en media columna, lejos de la frase que
+   demuestra. Pasa a la última fila, a todo el ancho, justo encima de "Tú sigues al mando".
+   El informe del mes se quita en el celular: su papel (el PDF) ya no está en la mesa del
+   celular desde la vuelta 46, así que no ordena nada que el dueño haya visto. */
+@media (max-width: 720px) {
+  .widget[data-slot="informe"] { display: none; }
+  .widget.falla { order: 1; grid-column: 1 / -1; min-height: 0; }
+}
+
+/* Vuelta 87: "¿Te suena?" volvía a plantear el problema con casillas genéricas, sin nada de
+   la mesa. Cada dolor lleva ahora encima el papel de la mesa que lo produce (el post-it, el
+   WhatsApp del socio, la cadena de correos, la celda con #¡REF!): es el mismo desorden que
+   el dueño vio arriba, no un formulario nuevo. Decorativo (aria-hidden); al marcar la
+   casilla, el papel se apaga: ese dolor pasa al orden. */
+.lista .sintomas label { display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; row-gap: .6rem; align-content: start; }
+.eco { grid-column: 1 / -1; justify-self: start; max-width: 100%; box-sizing: border-box; font: 600 .8rem/1.25 var(--letra); color: var(--tinta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 2px 6px rgba(21, 38, 42, .12); transform: rotate(var(--giro, -1.5deg)); transition: opacity .2s, filter .2s; }
+.eco-postit { --giro: -2deg; background: var(--postit); color: #3A3320; font: 700 1.05rem/1.1 var(--mano); padding: .3em .55em; border-radius: 2px; }
+.eco-wa { --giro: 1.2deg; background: var(--wa-burbuja); padding: .4em .6em; border-radius: 9px 9px 9px 2px; }
+.eco-correo { --giro: -1deg; background: #fff; border: 1px solid #DCE6E0; padding: .35em .6em; border-radius: 4px; font-weight: 700; }
+.eco-ref { --giro: 1.5deg; display: inline-flex; background: #fff; font-variant-numeric: tabular-nums; }
+.eco-ref i { font-style: normal; border: 1px solid #DCE6E0; padding: .25em .5em; }
+.eco-ref i:last-child { color: var(--pdf); font-weight: 700; }
+/* El post-it y la burbuja parten renglón como en la mesa; cortarlos con "…" parecía error */
+.eco-postit, .eco-wa { white-space: normal; max-width: 15rem; }
+.lista .sintomas li:has(:checked) .eco { opacity: .45; filter: grayscale(1); }
+@media (prefers-reduced-motion: reduce) { .eco { transition: none; } }
+
+/* Vuelta 89: "Tú sigues al mando" quedaba suelto bajo el tablero, como texto de página (H2 y
+   dos viñetas pegados a la izquierda, media pantalla vacía al lado). Pasa a ser el pie del
+   propio tablero: una franja que sale de debajo del marco, con el mismo filete petróleo,
+   donde la frase es la leyenda de las señales que hay arriba (punto verde de "Funcionando",
+   punto amarillo de Facturas). No se cambia ninguna palabra ni la regla de .panel. */
+.orden-texto { box-sizing: border-box; justify-self: center; width: calc(100% - 1.5rem); max-width: none; background: var(--superficie); border: 2px solid var(--petroleo); border-top: 0; border-radius: 0 0 14px 14px; padding: .85rem 1rem 1rem; font-size: 1.35rem; text-align: left; margin-top: -1.5rem; }
+.orden-texto .sub-ok { margin-top: .4rem; }
+.orden-texto .sub-ok, .orden-texto .sub-aviso { font-size: 1.02rem; }
+@media (min-width: 721px) {
+  .orden-texto { width: calc(100% - 2.5rem); display: grid; grid-template-columns: auto 1fr 1fr; align-items: center; column-gap: 2rem; padding: 1.1rem 1.75rem 1.2rem; font-size: clamp(1.4rem, 2vw, 1.75rem); margin-top: calc(-1 * clamp(1.75rem, 3.5vw, 2.75rem)); }
+  .orden-texto .sub-ok { margin-top: 0; }
+  .orden-texto .sub-ok, .orden-texto .sub-aviso { font-size: clamp(1.05rem, 1.35vw, 1.2rem); }
+  .orden-pie { justify-self: center; text-align: center; margin-top: -1rem; }
+}
+
+/* Vuelta 90: el "Antes" de los casos es la frase donde el dueño se reconoce, y en el celular
+   se leía despacio: Caveat a 1,5 rem tiene el ojo de una letra de 14 px y el papel iba
+   inclinado. Sigue siendo papel rosa y letra a mano (el desorden), pero a tamaño de lectura
+   y casi derecho. */
+.caso .antes { transform: rotate(-.6deg); padding-top: .65rem; padding-bottom: .7rem; margin-bottom: .75rem; }
+.caso .antes b { font-size: 1.75rem; line-height: 1.08; text-wrap: balance; }
+
+/* Vuelta 91: en el celular la tarjeta del WhatsApp del socio se montaba 3 puntos sobre el
+   borde derecho de la bandeja de correo y le cortaba la fecha ("ayer", "lun") a mitad de
+   letra. Un recorte duro no se lee como desorden: se lee como fallo de maquetación en la
+   primera pantalla. La bandeja se angosta y el WhatsApp se corre hasta el borde, para que
+   cada papel se vea entero (lo que no entra en un asunto se corta con "…", como en
+   cualquier bandeja). Mismo alto de mesa; solo en el celular. */
+@media (max-width: 720px) {
+  .mesa .bandeja { width: 44%; }
+  .mesa .wa { left: 47%; width: 53%; }
+}
+
+/* Vuelta 92: la única cifra de la página (estimación del tercer caso) iba al final de su
+   letra chica. Sube a una línea bajo el título de los casos, antes de las tarjetas. */
+.casos-s h2 { margin-bottom: .6rem; }
+.casos-dato { margin: 0 0 1.75rem; max-width: 46ch; font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.4; color: var(--tenue); text-wrap: balance; }
+
+
+/* Vuelta 94: "Antes de empezar" era la única pieza del final con idioma de lista de preguntas
+   frecuentes (filas con filete), y con "Cómo trabajo" y el cierre cortaba la historia: el
+   orden de arriba no llegaba al último tercio, donde el dueño decide escribir. Sus tres
+   respuestas pasan a recuadros del tablero (fondo superficie, radio 10, etiqueta chica arriba,
+   valor en negrita, apoyo en tenue), dentro de la misma ventana. Mismas palabras. */
+.pasos-s .ficha .saber { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; padding: 1rem; }
+.pasos-s .ficha .saber li:not(.saber-pie) { display: flex; flex-direction: column; gap: .25rem; padding: .8rem 1rem; border: 0; border-radius: 10px; background: var(--superficie); font-size: .92rem; line-height: 1.4; color: var(--tenue); }
+.pasos-s .ficha .saber strong { font-size: .8rem; font-weight: 600; color: var(--tenue); }
+.pasos-s .ficha .saber b { font-size: 1.2rem; line-height: 1.2; }
+.pasos-s .ficha .saber li.saber-pie { margin: .4rem -1rem -1rem; padding: .85rem 1rem; border-top: 1px solid var(--linea); background: var(--blanco); }
+@media (max-width: 720px) {
+  .pasos-s .ficha .saber { padding: .8rem; gap: .55rem; }
+  .pasos-s .ficha .saber li:not(.saber-pie) { padding: .75rem .9rem; }
+  .pasos-s .ficha .saber li.saber-pie { margin: .35rem -.8rem -.8rem; padding: .8rem .9rem; }
+}
+
+/* Vuelta 95: la franja de "Tú sigues al mando" colgaba bajo el tablero como una pestaña más
+   angosta (metida 12-20 px por lado), y se leía como apéndice o pie de foto, no como parte
+   del tablero que la demuestra. Pasa a ser la barra de estado del propio tablero: mismo
+   ancho, sube sobre su borde inferior (tapa las esquinas redondeadas), un filete fino la
+   separa de los recuadros y cierra con el radio del marco. Las señales quedan juntas tras el
+   título, sin columnas que dejen un vacío a la derecha. Mismas palabras; .panel sin cambio. */
+.orden-texto { position: relative; z-index: 3; width: 100%; border-top: 1px solid var(--linea); border-radius: 0 0 16px 16px; margin-top: calc(-1.5rem - 13px); box-shadow: 0 22px 50px rgba(14, 92, 99, .16); }
+@media (min-width: 721px) {
+  .orden-texto { width: 100%; grid-template-columns: auto auto auto; justify-content: start; column-gap: 2.25rem; margin-top: calc(-1 * clamp(1.75rem, 3.5vw, 2.75rem) - 16px); }
+}
+/* La barra tapa el borde de abajo del tablero: los recuadros recuperan ese aire para no
+   quedar pegados al filete. */
+@media (max-width: 720px) { .orden .widgets { padding-bottom: calc(.8rem + 13px); } }
+@media (min-width: 721px) { .orden .widgets { padding-bottom: calc(1.4rem + 16px); } }
+
+/* Vuelta 98: en el celular la mesa muestra cuatro papeles (Excel, post-it, WhatsApp,
+   correos) y el tablero tenía cinco recuadros: "Stock" no venía de ningún papel visible
+   (el ticket se oculta en el celular desde la vuelta 46). Se quita, como el informe en la
+   86: cada papel tiene su recuadro y cada recuadro su papel. "Números del mes" pasa a todo
+   el ancho para no dejar una celda vacía a su lado. */
+@media (max-width: 720px) {
+  .orden .widget[data-slot="stock"] { display: none; }
+  .orden .widget[data-slot="numeros"] { grid-column: 1 / -1; }
+}
+
+/* Vuelta 99: "¿Te suena?" metía los papeles de la mesa (post-it, WhatsApp, correos, #¡REF!)
+   dentro de una ventana con borde petróleo, el marco del orden: los dos códigos en un mismo
+   recuadro, y una caja más en la fila de cajas de la mitad baja. Sin marco, sombra ni fondo:
+   los dolores quedan sueltos sobre la página, como restos de la mesa, y el marco petróleo
+   queda solo para lo que es pantalla (el tablero y los casos). */
+.suena .lista { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+.suena .lista .nota { margin: 1.2rem 0 0; }
+.suena .lista .despues-suena { margin: .9rem 0 0; }

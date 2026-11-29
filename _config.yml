@@ -2,3 +2,6 @@
 exclude:
   - CHANGELOG.md
   - VERSION
+  - docs
+  - tests
+  - PRODUCT.md

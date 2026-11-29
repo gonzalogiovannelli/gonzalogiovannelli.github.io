@@ -79,7 +79,8 @@ function paginaServicios(archivo, lang, frases, wa, otroIdioma, sobreMi, css) {
   comprobar(`${archivo}: enlaza ${css}`, h.includes(`href="${css}"`));
   comprobar(`${archivo}: no usa style.css ni main.js`, !/style\.css|main\.js/.test(h));
   comprobar(`${archivo}: hreflang al otro idioma`, h.includes(otroIdioma));
-  comprobar(`${archivo}: enlace Sobre mí`, h.includes(sobreMi));
+  // /trayectoria es para empleadores: se llega por LinkedIn o el CV, no desde la página de servicios (Gonzalo, 2026-11-29)
+  comprobar(`${archivo}: sin enlace a /trayectoria`, !h.includes(sobreMi.split('"')[1]));
   comprobar(`${archivo}: LinkedIn`, h.includes('href="https://www.linkedin.com/in/gonzalo-omar-giovannelli"'));
   comprobar(`${archivo}: señal verde`, h.includes('class="senal-ok"'));
   comprobar(`${archivo}: sin términos vetados`, !VETADOS.test(h));
@@ -87,7 +88,7 @@ function paginaServicios(archivo, lang, frases, wa, otroIdioma, sobreMi, css) {
 }
 paginaServicios('index.html', 'es', ES, WA_ES,
   '<link rel="alternate" hreflang="en" href="https://gonzalogiovannelli.github.io/services/">',
-  'href="trayectoria/">Sobre mí', 'marca.css');
+  'href="trayectoria/"', 'marca.css');
 comprobar('marca.css existe', existe('marca.css'));
 if (existe('marca.css')) {
   const c = leer('marca.css');
@@ -132,7 +133,7 @@ const EN = [
 const WA_EN = 'https://wa.me/5492235828877?text=Hi%20Gonzalo%2C%20I%20saw%20your%20page.%20In%20my%20business%20this%20takes%20too%20much%20time%3A%20';
 paginaServicios('services/index.html', 'en', EN, WA_EN,
   '<link rel="alternate" hreflang="es" href="https://gonzalogiovannelli.github.io/">',
-  'href="../trayectoria/">About me', '../marca.css');
+  'href="../trayectoria/"', '../marca.css');
 
 // Task 4: la imagen de vista previa
 [['index.html', 'og-servicios.png'], ['services/index.html', 'og-services.png']].forEach(([f, img]) => {

@@ -76,7 +76,7 @@
     var es = lang === 'es';
     var gente = es
       ? [['ana@ferreteriasur.com', 'Ana'], ['luis@estudiopaz.com', 'Luis'], ['marta@opticacentro.com', 'Marta']]
-      : [['ana@southhardware.com', 'Ana'], ['luis@pazstudio.com', 'Luis'], ['marta@centreoptics.com', 'Marta']];
+      : [['ana@southhardware.com', 'Ana'], ['luis@pazstudio.com', 'Luis'], ['marta@centeroptics.com', 'Marta']];
     var asu = function (n) { return es ? 'Tu presupuesto, ' + n : 'Your quote, ' + n; };
     var cue = function (n) { return es ? 'Hola ' + n + ', te paso el presupuesto que me pediste.' : 'Hi ' + n + ', here is the quote you asked for.'; };
     var llenar = function (i) { para.textContent = gente[i][0]; asunto.textContent = asu(gente[i][1]); texto.textContent = cue(gente[i][1]); };

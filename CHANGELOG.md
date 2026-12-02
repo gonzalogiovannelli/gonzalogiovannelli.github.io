@@ -8,6 +8,10 @@ what was there) bumps the first. See `.githooks/version.js`.
 Entries before 2026-10-14 were rebuilt from the history: the commits had no prefix, so
 each one was classified by what it touched, counting its largest change.
 
+## 3.0.3 (2026-12-02)
+
+fix: /services English reads as native American English, not a translation
+
 ## 3.0.2 (2026-11-29)
 
 fix: the services pages no longer link to /trayectoria, which stays for employers
